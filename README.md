@@ -120,6 +120,8 @@ This does not protect against malware, operating-system paging or diagnostics, c
 
 ## For developers and reviewers
 
+Phantom Switch's source code and documentation are available under the [MIT License](LICENSE), copyright 2026 adamm06-coder. You may use, modify, share, and sell copies, including as part of commercial software, provided you preserve the required copyright and license notices. The software is provided without warranty; see the license for its full terms. Bundled Microsoft runtime components retain their own licenses and notices in the Windows download's `licenses` folder.
+
 C# / WPF, .NET 9, Windows DPAPI. Modular engine, detector, storage and interface. No third-party application packages.
 
 ```powershell

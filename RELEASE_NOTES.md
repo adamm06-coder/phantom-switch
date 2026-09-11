@@ -1,4 +1,8 @@
-# Phantom Switch v0.1.0 — first public MVP
+# Phantom Switch v0.1.1 — MIT licensing release
+
+The source code and documentation are now available under the [MIT License](https://github.com/adamm06-coder/phantom-switch/blob/main/LICENSE), copyright 2026 adamm06-coder. The license is included in both downloads, and future application builds copy it into their output automatically. Microsoft runtime license notices remain included separately.
+
+This is a licensing and documentation update. Application and runtime binaries are identical to the tested v0.1.0 release; the application assembly version remains 0.1.0. The package checksums have changed because its documentation and license have changed. The original v0.1.0 release remains available.
 
 Replace selected sensitive details before sharing plain text, then restore exact placeholders in a response with the same local session.
 
