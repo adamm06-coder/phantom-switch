@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+.build/
+dist/
+test-results/
+*.user
+*.psession*
+.env
+.env.*
+*.log
+*.pfx
+*.key

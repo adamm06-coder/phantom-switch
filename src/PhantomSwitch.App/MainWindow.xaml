@@ -1,0 +1,75 @@
+<Window x:Class="PhantomSwitch.App.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Phantom Switch" Width="1280" Height="920" MinWidth="900" MinHeight="700" WindowStartupLocation="CenterScreen" Style="{StaticResource {x:Type Window}}">
+ <Grid Margin="24,18,24,14">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Grid Margin="0,0,0,14"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <StackPanel><TextBlock Text="Phantom Switch" FontSize="26" FontWeight="SemiBold"/><TextBlock Text="Share the text. Choose which details stay local." Style="{StaticResource Caption}" Margin="0,3,0,0"/></StackPanel>
+   <Button Grid.Column="1" Content="_Privacy &amp; help" VerticalAlignment="Center" Click="Help_Click" AutomationProperties.Name="Privacy and help"/>
+  </Grid>
+  <Border Grid.Row="1" Background="White" BorderBrush="#D5DEE9" BorderThickness="1" Padding="12" Margin="0,0,0,12">
+   <StackPanel>
+    <WrapPanel>
+     <Label Content="_Session" Target="{Binding ElementName=SessionPicker}" VerticalAlignment="Center"/>
+     <ComboBox x:Name="SessionPicker" Width="230" DisplayMemberPath="Label" SelectionChanged="Session_Changed" AutomationProperties.Name="Active session"/>
+     <Button x:Name="NewButton" Content="_New" Click="New_Click" ToolTip="New temporary session (Ctrl+N)"/>
+     <Button x:Name="RenameButton" Content="Rena_me" Click="Rename_Click"/>
+     <Button x:Name="SaveButton" Content="_Save" Click="Save_Click" ToolTip="Save encrypted dictionary (Ctrl+S)"/>
+     <Button x:Name="ReopenButton" Content="Re_open" Click="Reopen_Click"/>
+     <Button x:Name="CloseButton" Content="Close session" Click="CloseSession_Click"/>
+     <Button x:Name="DeleteButton" Content="Delete saved…" Click="Delete_Click"/>
+    </WrapPanel>
+    <TextBlock x:Name="SessionState" Style="{StaticResource Caption}" Margin="4,7,0,0" AutomationProperties.LiveSetting="Polite"/>
+   </StackPanel>
+  </Border>
+  <TabControl x:Name="Views" Grid.Row="2" Background="Transparent" BorderThickness="0" SelectionChanged="View_Changed">
+   <TabItem Header="_Protect" x:Name="ProtectTab">
+    <Grid Margin="0,12,0,0" TextElement.FontWeight="Normal">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <DockPanel Margin="0,0,0,7"><Button x:Name="ScanButton" DockPanel.Dock="Right" Content="Scan for _suggestions" Click="Scan_Click"/><Label Content="1  _Original text" Target="{Binding ElementName=Original}" FontWeight="SemiBold"/></DockPanel>
+      <TextBox x:Name="Original" Grid.Row="1" Style="{StaticResource Editor}" TextChanged="Original_Changed" AutomationProperties.Name="Original text" MaxLength="100000"/>
+      <WrapPanel Grid.Row="2" Margin="0,8,0,10"><Button x:Name="SelectValueButton" Content="Protect selec_tion" Click="SelectValue_Click"/><TextBlock Text="Select any exact word, phrase, number, or date." VerticalAlignment="Center" Foreground="#46566D" TextWrapping="Wrap"/></WrapPanel>
+      <Label Grid.Row="3" Content="3  Protected pre_view" Target="{Binding ElementName=ProtectedPreview}" FontWeight="SemiBold"/>
+      <TextBox x:Name="ProtectedPreview" Grid.Row="4" Style="{StaticResource Editor}" IsReadOnly="True" AutomationProperties.Name="Protected text preview" IsReadOnlyCaretVisible="True"/>
+      <StackPanel Grid.Row="5" Margin="0,8,0,0"><TextBlock x:Name="ProtectionState" Style="{StaticResource Caption}" AutomationProperties.LiveSetting="Polite"/><Button x:Name="CopyProtectedButton" Content="_Copy protected text" Style="{StaticResource Primary}" HorizontalAlignment="Left" Click="CopyProtected_Click"/><TextBlock Text="Review replacements before copying. Details that remain may still identify someone." Style="{StaticResource Caption}"/></StackPanel>
+     </Grid>
+     <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Center" Background="#D5DEE9"/>
+     <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="2,0,0,0">
+       <TextBlock Text="2  Review sensitive details" FontSize="17" FontWeight="SemiBold" Margin="0,2,0,8"/>
+       <TextBlock Text="Suggestions" FontWeight="SemiBold"/><TextBlock Text="Select a suggestion to highlight its text. Nothing is approved automatically. Names use limited local heuristics." Style="{StaticResource Caption}"/>
+       <ListBox x:Name="Suggestions" Height="105" SelectionChanged="Suggestion_Changed" AutomationProperties.Name="Detection suggestions"><ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Display}" TextWrapping="Wrap"/></DataTemplate></ListBox.ItemTemplate></ListBox>
+       <WrapPanel Margin="0,7,0,12"><Button x:Name="ApproveButton" Content="Approve" Click="Approve_Click"/><Button x:Name="RejectButton" Content="Reject" Click="Reject_Click"/><Button x:Name="ApproveAllButton" Content="Approve all shown" Click="ApproveAll_Click"/></WrapPanel>
+       <Label Content="Exact _value to protect" Target="{Binding ElementName=ValueInput}" Padding="0,3"/>
+       <TextBox x:Name="ValueInput" MinHeight="36" AcceptsReturn="True" MaxHeight="90" MaxLength="10000" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Exact value to protect"/>
+       <WrapPanel Margin="0,7,0,3"><ComboBox x:Name="CategoryPicker" Width="155" AutomationProperties.Name="Sensitive value category"/><CheckBox x:Name="ExactMatch" Content="Exact substring" VerticalAlignment="Center" ToolTip="Deliberately match inside words or identifiers. Otherwise use word boundaries." AutomationProperties.Name="Match exact substring inside words"/></WrapPanel>
+       <TextBlock Text="Case-sensitive. Use exact substring deliberately for partial identifiers. Replacing numbers or dates can affect calculations or reasoning." Style="{StaticResource Caption}"/>
+       <Button x:Name="AddButton" Content="Add as new entity" Click="Add_Click" HorizontalAlignment="Left" Margin="0,0,0,12"/>
+       <TextBlock Text="Approved replacements" FontWeight="SemiBold" Margin="0,0,0,5"/>
+       <ListBox x:Name="Mappings" Height="135" SelectionChanged="Mapping_Changed" AutomationProperties.Name="Approved replacement list"><ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Display}" TextWrapping="Wrap"/></DataTemplate></ListBox.ItemTemplate></ListBox>
+       <TextBlock x:Name="MappingDetail" Style="{StaticResource Caption}" Text="Select an entity to review its spellings and restoration value."/>
+       <WrapPanel><Button x:Name="AliasButton" Content="Add value as alias" Click="Alias_Click"/><Button x:Name="PauseButton" Content="Pause / resume" Click="Pause_Click"/></WrapPanel>
+       <Label Content="Canonical restoration value" Target="{Binding ElementName=CanonicalInput}" Padding="0,8,0,3"/>
+       <TextBox x:Name="CanonicalInput" AutomationProperties.Name="Canonical restoration value" MaxLength="10000"/>
+       <Button x:Name="CanonicalButton" Content="Set restoration value" Click="Canonical_Click" HorizontalAlignment="Left" Margin="0,6,0,0"/>
+       <TextBlock Text="All aliases restore to this value. Copying or saving locks it. Pausing stops future protection but keeps restoration working." Style="{StaticResource Caption}"/>
+      </StackPanel>
+     </ScrollViewer>
+    </Grid>
+   </TabItem>
+   <TabItem Header="_Restore" x:Name="RestoreTab">
+    <Grid Margin="0,12,0,0" TextElement.FontWeight="Normal">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <Border Background="#E3EBF8" Padding="12" Margin="0,0,0,8"><StackPanel><TextBlock x:Name="RestoreSession" FontWeight="SemiBold" FontSize="17"/><TextBlock Text="Choose the session used to protect the original prompt. Only its exact, recognized placeholders will restore." TextWrapping="Wrap" Margin="0,5,0,0"/></StackPanel></Border>
+     <Label Grid.Row="1" Content="1  External _response" Target="{Binding ElementName=Response}" FontWeight="SemiBold"/>
+     <TextBox x:Name="Response" Grid.Row="2" Style="{StaticResource Editor}" TextChanged="Response_Changed" AutomationProperties.Name="External response" MaxLength="100000"/>
+     <Button x:Name="PreviewRestoreButton" Grid.Row="3" Content="_Preview restoration" Click="PreviewRestore_Click" HorizontalAlignment="Left" Margin="0,10,0,7"/>
+     <Label Grid.Row="4" Content="2  Restored text" Target="{Binding ElementName=RestoredPreview}" FontWeight="SemiBold"/>
+     <TextBox x:Name="RestoredPreview" Grid.Row="5" Style="{StaticResource Editor}" IsReadOnly="True" AutomationProperties.Name="Restored text preview" IsReadOnlyCaretVisible="True"/>
+     <StackPanel Grid.Row="6" Margin="0,8,0,0"><TextBlock x:Name="RestorationState" Style="{StaticResource Caption}" AutomationProperties.LiveSetting="Polite" Text="Preview the response before copying."/><Button x:Name="CopyRestoredButton" Content="Copy restored text" Click="CopyRestored_Click" Style="{StaticResource Primary}" HorizontalAlignment="Left" IsEnabled="False"/><TextBlock Text="Restoration replaces tokens. It does not verify factual accuracy, relationships, or meaning." Style="{StaticResource Caption}"/></StackPanel>
+    </Grid>
+   </TabItem>
+  </TabControl>
+  <TextBlock x:Name="Status" Grid.Row="3" Margin="0,8,0,0" Foreground="#46566D" TextWrapping="Wrap" Text="Local processing • Plain text only • Temporary until you save" AutomationProperties.LiveSetting="Polite"/>
+ </Grid>
+</Window>

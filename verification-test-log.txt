@@ -1,0 +1,33 @@
+PASS Repeated values, distinct entities, acceptance example and round trip
+PASS Overlapping values prefer longest match
+PASS Word boundaries and deliberate substring mode
+PASS Case sensitive; explicit aliases and canonical restoration
+PASS Unicode, apostrophes, combining marks, punctuation and multiline
+PASS Unapproved numbers and dates unchanged
+PASS Stable namespaces and reuse across prompts
+PASS Conflicting aliases and matching modes rejected
+PASS Issued canonical values locked; paused mappings still restore
+PASS Reserved input preserved, flagged and copy blocked
+PASS Nonrecursive generated placeholders and canonical values
+PASS Unknown, wrong-session, altered and malformed tokens stay visible
+PASS Adjacent placeholders and unrelated text preserved
+PASS Extra brackets and incomplete marker never trigger guessed restoration
+PASS Detection formats, contextual identifiers, limited name cues
+PASS Temporary core sessions and secure-storage probe never create files
+PASS Unavailable secure storage disables saving without plaintext fallback
+PASS Encryption failure after a successful probe creates no plaintext
+PASS Real Windows DPAPI saved/reopened mappings and encrypted metadata
+PASS Saved dictionary DTO excludes original and response text
+PASS Atomic second save and explicit previous-save recovery
+PASS Backup recovery supports maximum-length session names
+PASS Interrupted-write orphan does not replace the last valid dictionary
+PASS Corrupt saved data returns a clear error without silently recovering
+PASS Tampered ciphertext is rejected by Windows DPAPI
+PASS Failed atomic replacement preserves the last valid dictionary
+PASS Invalid encrypted mapping schema is rejected
+PASS Concurrent stale save rejected; newer dictionary preserved
+PASS Delete removes encrypted dictionary, backup and interrupted-write files
+PASS WPF main workflow, review, clipboard, sessions, saving, warnings and resize
+PASS WPF temporary-only workflow performs no application file writes
+PASS Real Windows clipboard explicit copy and editor paste
+RESULT: 32 passed; 0 failed.
